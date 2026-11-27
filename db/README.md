@@ -23,7 +23,7 @@ No primeiro start o `db/schema-mssql.sql` é aplicado automaticamente (cria data
 ## Conectar no SSMS
 
 - **Server type:** Database Engine
-- **Server name:** `localhost,1433`
+- **Server name:** `localhost,1434` (o `docker-compose.yml` publica `1434:1433`; 1433 é só a porta interna do contentor)
 - **Authentication:** SQL Server Authentication
 - **Login:** `sa`
 - **Password:** valor de `MSSQL_SA_PASSWORD` (default `Factory123!`)
@@ -39,7 +39,7 @@ docker compose exec mssql /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'F
 
 ## Connection strings
 
-- **SSMS / host:** `Server=localhost,1433;Database=factory;User Id=sa;Password=Factory123!;TrustServerCertificate=True;`
+- **SSMS / host:** `Server=localhost,1434;Database=factory;User Id=sa;Password=Factory123!;TrustServerCertificate=True;` (a password por omissão é só para desenvolvimento local; troque-a em `MSSQL_SA_PASSWORD` se expuser a porta)
 - **Dentro do compose (app → mssql):** `Server=mssql,1433;Database=factory;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;`
 - **.env:** `MSSQL_CONNECTION_STRING` e `MSSQL_SA_PASSWORD` (ver `.env.example`).
 
